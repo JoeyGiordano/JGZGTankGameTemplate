@@ -23,19 +23,18 @@ var stats : StatBoost # we use a stat boost to store the tanks stats (it holds a
 @onready var stats_handler : StatsHandler = $StatsHandler
 @onready var effects_handler : EffectsHandler = $EffectsHandler
 
-#Input
+# Input
 var move_input : Vector2 = Vector2.ZERO
 
-#Flags
+# Flags
 var input_locked : bool = false #allows/disallows input map input from controlling tank, should be used for scene transitions etc
 var dead : bool = false
 
 
 func _ready() :
-	SignalBus.begin_round.connect(on_begin_round)
-	SignalBus.end_round.connect(on_end_round)
-	lock()
-	despawn() #just hides them from view and disables their rigidbody interactions
+	GameManager.beginning_of_round.connect(on_beginning_of_round)
+	GameManager.end_of_round.connect(on_end_of_round)
+	despawn() #just hides them from view, locks input, and disables their rigidbody interactions
 
 func _process(_delta) :
 	DEBUG_PROCESS()
@@ -53,7 +52,7 @@ func DEBUG_PROCESS() :
 		if Input.is_key_pressed(KEY_8) :
 			change_loadout(TankLoadout.Type.BASIC)
 
-#INPUT
+## Input
 
 func set_move_input(new_move_input : Vector2) :
 	if input_locked : return
@@ -76,7 +75,7 @@ func end_shoot() :
 	# simulation of when the shoot button is lifted
 	tank_rigidbody.get_loadout().end_shoot()
 
-#PLAYER INPUT
+## Player Input
 
 func detect_player_input() :
 	# only real human players are controlled through input map and the keyboard. Bots are controlled through direct method calls
@@ -90,7 +89,7 @@ func detect_player_input() :
 	if Input.is_action_just_released(profile.key_SHOOT) :
 		end_shoot() #for loadouts where the release of the shoot hey also has an effect
 
-#MISC
+## Misc
 
 func change_loadout(type : TankLoadout.Type) :
 	tank_rigidbody.replace_loadout(type)
@@ -98,30 +97,32 @@ func change_loadout(type : TankLoadout.Type) :
 func destroy() :
 	TankManager.destroy_tank(self)
 
-# HIGH LEVEL STATE
+## Signal Response
 
-func on_begin_round() :
-	#response to GM.begin_round signal
-	#all of the relevant bools should get set here
-	#it should be spawned in by the level
+func on_beginning_of_round() :
 	dead = false
 	unlock()
 
-func on_end_round() :
-	#called at the end of every round
-	#all of the relevant bools should get set here
-	lock()
+func on_end_of_round() :
 	despawn()
+
+## State
 
 func die() :
 	lock()
 	#play death sound and anim
 	despawn()
 	dead = true
-	#Global.ActiveLevelManager().tank_died()
-	GameManager.tank_died()
+	GameManager.tank_died(self)
 
-#LOW LEVEL STATE
+func despawn() :
+	lock()
+	tank_rigidbody.hide()
+	tank_rigidbody.teleport_to(Vector2(10000000, 10000000 + id * 100)) #to get the collision shapes out of the way. Easier than changing the collision masks. It works so...
+
+func respawn(position : Vector2) :
+	tank_rigidbody.teleport_to(position)
+	tank_rigidbody.show()
 
 func lock() :
 	#disallows player/npc script from controlling tank, should be used for scene transitions etc
@@ -132,11 +133,3 @@ func unlock() :
 	#allows player/npc script from controlling tank, should be used for scene transitions etc
 	input_locked = false
 	tank_rigidbody.unlock()
-
-func respawn(position : Vector2) :
-	tank_rigidbody.teleport_to(position)
-	tank_rigidbody.show()
-
-func despawn() :
-	tank_rigidbody.hide()
-	tank_rigidbody.teleport_to(Vector2(10000000, id * 100)) #to get the collision shapes out of the way. Easier than changing the collision masks. It works so...

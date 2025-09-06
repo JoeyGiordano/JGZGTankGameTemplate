@@ -8,7 +8,7 @@ var dir : Vector2
 var lifetime : float #lifetime in seconds
 
 func _ready():
-	SignalBus.end_round.connect(on_end_round)
+	GameManager.end_of_round.connect(on_end_of_round)
 	
 	hitbox.area_entered.connect(on_area_entered)
 	linear_velocity = speed * dir.normalized()
@@ -19,14 +19,18 @@ func _process(delta):
 		#play bullet disappread sound and anim
 		queue_free()
 
+## Signal Response
+
 func on_area_entered(area : Area2D) : #contact_monitor must be set to true and max_contacts_reported must be >0
 	if area.is_in_group("tank_hitbox") :
 		var tank : Tank = area.get_parent().tank_rigidbody.tank #all tank hitboxes must be direct children of a tank loadout
 		tank.die()
 		queue_free()
 
-func on_end_round() :
+func on_end_of_round() :
 	queue_free()
+
+## Misc
 
 static func instantiate(position_ : Vector2 , speed_ : float, dir_ : Vector2, lifetime_ : float) -> BasicBullet :
 	#create a new bullet and return it

@@ -6,8 +6,12 @@ class_name _GameManager
 ### GameManager
 ## Manages the flow of the game (game_loop()). Mostly calls methods in other autoloads and sends/receives signals.
 
+signal beginning_of_round
+signal end_of_round
+
 func _ready() -> void:
 	PlayerManager.create_players(2) # TODO this is here for now, will be moved to a add players shell scene later
+	#game_loop()
 
 func game_loop() : #TODO ready_up should send a signal instead of calling this??
 	#await players_ready
@@ -16,9 +20,9 @@ func game_loop() : #TODO ready_up should send a signal instead of calling this??
 	PlayerManager.get_associated_tank(0).tank_rigidbody.get_loadout().get_child(0).get_child(1).modulate = Color.BLUE #change one tank color
 	var winner = -1
 	while true :
-		await load_next_level()
-		await SignalBus.end_round #TODO renaming
-		end_of_round()
+		load_next_level()
+		await end_of_round
+		end_round()
 		winner = check_for_winner()
 		if winner != -1 :
 			break
@@ -40,9 +44,9 @@ func load_next_level() : #NOTE KEEP
 	await timer.timeout
 	ShellSceneManager.close_overlay_panel() # close loading overlay
 	GameInfo.in_game = true
-	SignalBus.begin_round.emit()
+	beginning_of_round.emit()
 
-func tank_died() : # TODO when tank calls this maybe turn into a signal??
+func tank_died() : # if needed can take input Tank # NOTE KEEP
 	#called by a tank when it dies
 	#calls end of round 2.5 seconds after the most recent tank death
 	var tanks_alive : int = GameInfo.alive_players_count()
@@ -50,13 +54,13 @@ func tank_died() : # TODO when tank calls this maybe turn into a signal??
 		var timer = get_tree().create_timer(2.5)
 		await timer.timeout
 		if GameInfo.alive_players_count() == 0 : return #if the last surviving player died while the timer was running, let the new timer that was created when it died run out before ending the scene
-		SignalBus.end_round.emit()
+		end_of_round.emit()
 	if tanks_alive == 0 :
 		var timer = get_tree().create_timer(2.5)
 		await timer.timeout
-		SignalBus.end_round.emit()
+		end_of_round.emit()
 
-func end_of_round() : # NOTE KEEP
+func end_round() : # NOTE KEEP
 	GameInfo.in_game = false
 	
 	if !PlayerManager.get_associated_tank(0).dead && PlayerManager.get_associated_tank(1).dead :
@@ -86,5 +90,3 @@ func show_victory_screen(player_id) : #NOTE KEEP
 		"draw" : label.text = "Draw"
 		1 : label.text = "Player 1 wins"
 		0 : label.text = "Player 2 wins"
-
-### MISC RESOURCES ###
