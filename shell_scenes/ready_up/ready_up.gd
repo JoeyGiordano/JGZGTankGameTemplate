@@ -22,4 +22,4 @@ func _process(_delta):
 func players_ready() :
 	if players_ready_already_called : return #ensures GameManager.game_loop() is only called once
 	players_ready_already_called = true
-	GameManager.game_loop()
+	GameManager.players_ready.emit()

@@ -4,23 +4,26 @@ class_name _GameManager
 ### AUTOLOAD
 
 ### GameManager
-## Manages the flow of the game (game_loop()). Mostly calls methods in other autoloads and sends/receives signals.
+## Manages the flow of the game with game_loop. Mostly calls methods in other autoloads and sends/receives signals.
 
+## Signals
+signal players_ready
 signal beginning_of_round
 signal end_of_round
 
-func _ready() -> void:
+func _ready() :
 	PlayerManager.create_players(2) # TODO this is here for now, will be moved to a add players shell scene later
-	#game_loop()
+	game_loop()
 
-func game_loop() : #TODO ready_up should send a signal instead of calling this??
-	#await players_ready
+func game_loop() :
+	await players_ready
 	create_player_tanks()
 	#temp
 	PlayerManager.get_associated_tank(0).tank_rigidbody.get_loadout().get_child(0).get_child(1).modulate = Color.BLUE #change one tank color
 	var winner = -1
 	while true :
-		load_next_level()
+		await load_next_level()
+		beginning_of_round.emit()
 		await end_of_round
 		end_round()
 		winner = check_for_winner()
@@ -28,14 +31,15 @@ func game_loop() : #TODO ready_up should send a signal instead of calling this??
 			break
 	reset()
 	show_victory_screen(winner)
+	game_loop()
 
 ### GAME FLOW/LOGIC ###
 
-func create_player_tanks() : #NOTE KEEP
+func create_player_tanks() :
 	for p in PlayerManager.players :
 		TankManager.create_player_tank(p)
 
-func load_next_level() : #NOTE KEEP
+func load_next_level() :
 	ShellSceneManager.switch_overlay_panel(Ref.loading) #this loading thing is actually completely unecessary it just looks nice
 	ShellSceneManager.switch_active_scene(Ref.game_shell_scene, false)
 	LevelLoader.next_level()
@@ -44,11 +48,10 @@ func load_next_level() : #NOTE KEEP
 	await timer.timeout
 	ShellSceneManager.close_overlay_panel() # close loading overlay
 	GameInfo.in_game = true
-	beginning_of_round.emit()
 
-func tank_died() : # if needed can take input Tank # NOTE KEEP
-	#called by a tank when it dies
-	#calls end of round 2.5 seconds after the most recent tank death
+func tank_died() : 
+	#called by a tank when it dies (if needed later, this method can take the Tank as a param)
+	#calls end of round 2.5 seconds after the most recent tank death (like in the og game!)
 	var tanks_alive : int = GameInfo.alive_players_count()
 	if tanks_alive == 1 :
 		var timer = get_tree().create_timer(2.5)
@@ -60,7 +63,7 @@ func tank_died() : # if needed can take input Tank # NOTE KEEP
 		await timer.timeout
 		end_of_round.emit()
 
-func end_round() : # NOTE KEEP
+func end_round() : 
 	GameInfo.in_game = false
 	
 	if !PlayerManager.get_associated_tank(0).dead && PlayerManager.get_associated_tank(1).dead :
@@ -68,7 +71,7 @@ func end_round() : # NOTE KEEP
 	if !PlayerManager.get_associated_tank(1).dead && PlayerManager.get_associated_tank(0).dead :
 		PlayerManager.get_player_profile(1).score += 1
 
-func check_for_winner() -> int : # NOTE KEEP
+func check_for_winner() -> int :
 	# returns player_id of winning player (score>5) and ignores ties
 	# can make fancier later
 	for p in PlayerManager.players :
@@ -82,7 +85,7 @@ func reset() :
 	PlayerManager.reset_player_scores() # subbing above with this for now. Note that this is paired with the todo in ready on PlayerManager.create_players(2)
 	LevelLoader.remove_level()
 
-func show_victory_screen(player_id) : #NOTE KEEP
+func show_victory_screen(player_id) :
 	#goes to the victory screen and ensures it displays the right winner, returns to the shell scenes sequence
 	ShellSceneManager.switch_active_scene(Ref.victory)
 	var label : Label = Global.CurrentShellScene().get_child(1)

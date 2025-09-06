@@ -113,7 +113,7 @@ func die() :
 	#play death sound and anim
 	despawn()
 	dead = true
-	GameManager.tank_died(self)
+	GameManager.tank_died()
 
 func despawn() :
 	lock()
