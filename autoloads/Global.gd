@@ -4,21 +4,8 @@ class_name _Global
 ### AUTOLOAD
 
 ### Global ###
-## This autoload keeps all dynamic references in one place.
-##   - Nodes that are always or almost always present
-##   - Important game state variables
+## Stores nodes that are always present (the main children of GameContainer).
 
-## Benefits:
-##   1. Easy access
-##   2. Reduces clutter in other scripts
-##   3. If something changes, you only need to change it here
-
-## Note: The difference between Global, Reference, and Utility
-## Utility stores functions, Global and Reference store references.
-## Global stores dynamic references (nodes, variables).
-## References stores static references (aka Resources, the name Resource was already taken internally in Godot).
-
-## Always present nodes
 #These nodes always exist when the game is running because they are part of the GameContainer Scene
 @onready var GameContainer : Node = get_node("/root/GameContainer") #The only child of /root. Contains everything
 @onready var ShellSceneHolder : Node = get_node("/root/GameContainer/ShellSceneHolder") #There should always be only one active shell scene (menu scene) and it should be the only child of the ShellSceneHolder node
@@ -28,8 +15,6 @@ class_name _Global
 @onready var PlayerTanks : Node = get_node("/root/GameContainer/Game/PlayerTanks")
 @onready var NpcTanks : Node = get_node("/root/GameContainer/Game/NpcTanks")
 @onready var Entities : Node = get_node("/root/GameContainer/Game/Entities")
-
-## Getters
 
 func CurrentShellScene() -> Node :
 	return ShellSceneHolder.get_child(0)
