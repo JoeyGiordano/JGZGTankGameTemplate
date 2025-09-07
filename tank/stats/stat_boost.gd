@@ -4,6 +4,7 @@ class_name StatBoost
 ### StatBoost ###
 ## A resource that holds all of the stats for a tank.
 ## It also has some helper functions used by stats handler
+## NOTE when adding a new stat, you must also add a line in all of the resource functions (add, subtract, copy) IMPORTANT
 
 ## Stats
 #Movement 
@@ -56,20 +57,6 @@ func copy() -> StatBoost :
 	s.bullet_lifetime = bullet_lifetime
 	s.bullet_speed = bullet_speed
 	return s
-
-## TODO make these automagical if it doesn't work add a comment
-## Gloabl???
-
-func set_values_equal_to(s : StatBoost) :
-	func_names = s.func_names
-	forward_speed = s.forward_speed
-	backward_speed = s.backward_speed
-	rotation_speed = s.rotation_speed
-	linear_damp_factor = s.linear_damp_factor
-	angular_damp_factor = s.angular_damp_factor
-	bullet_count = s.bullet_count
-	bullet_lifetime = s.bullet_lifetime
-	bullet_speed = s.bullet_speed
 
 func as_string() -> String :
 	var s = ""

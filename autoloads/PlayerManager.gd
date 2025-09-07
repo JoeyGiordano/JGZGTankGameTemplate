@@ -32,6 +32,10 @@ func reset_player_scores() :
 	for p : PlayerProfile in players :
 		p.score = 0
 
+func reset() :
+	delete_all_players()
+	next_id = 0
+
 ## Create
 
 func create_players(count : int) :

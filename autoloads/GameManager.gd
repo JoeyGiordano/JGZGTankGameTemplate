@@ -81,8 +81,7 @@ func check_for_winner() -> int :
 
 func reset() :
 	TankManager.destroy_all_tanks()
-	#PlayerManager.delete_all_players() # TODO LATER I don't think this should stay, you should be able to end the game and keep playing with the same custom colors and keybinds
-	PlayerManager.reset_player_scores() # subbing above with this for now. Note that this is paired with the todo in ready on PlayerManager.create_players(2)
+	PlayerManager.reset() # subbing above with this for now. Note that this is paired with the todo in ready on PlayerManager.create_players(2)
 	LevelLoader.remove_level()
 
 func show_victory_screen(player_id) :
