@@ -23,6 +23,7 @@ class_name _Reference
 @export var main_menu : PackedScene
 @export var instructions : PackedScene
 @export var credits : PackedScene
+@export var player_settings : PackedScene
 @export var ready_up : PackedScene
 @export var loading : PackedScene
 @export var game_shell_scene : PackedScene

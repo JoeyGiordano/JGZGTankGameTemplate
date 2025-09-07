@@ -4,9 +4,6 @@ class_name TankRigidbody
 ## Script on the tank rigidbody.
 ## Manages movement and switching TankLoadouts (which are CollisionObjects).
 
-var linear_stop_damp : float = 0.186
-var angular_stop_damp : float = 4.27
-
 @onready var tank : Tank = get_parent()
 
 var locked : bool = false
@@ -21,21 +18,24 @@ func move_and_rotate() :
 		return
 	
 	var move_input = tank.move_input
-	#forwards-backwards movement
+	
+	#forward-backward movement
 	if move_input.y > 0:
 		linear_velocity = move_input.y * tank.stats.forward_speed * forward()
 	elif move_input.y < 0:
 		linear_velocity = move_input.y * tank.stats.backward_speed * forward()
 	else :
-		#makes the linear velocity go to zero smoothly (the higher the speed stat, the faster the speed needs to drop)
-		linear_velocity = linear_velocity.move_toward(Vector2.ZERO,linear_stop_damp*max(abs(tank.stats.forward_speed),abs(tank.stats.backward_speed)))
+		#makes the linear velocity go to zero smoothly (the higher the speed stat, the faster the speed needs to drop) (when speed stat is below 100, just use 100 so it looks right)
+		var damp : float = tank.stats.linear_damp_factor * max(100, max(abs(tank.stats.forward_speed), abs(tank.stats.backward_speed)))
+		linear_velocity = linear_velocity.move_toward(Vector2.ZERO, damp)
 	
 	#rotation
 	if move_input.x :
 		angular_velocity = move_input.x * tank.stats.rotation_speed
 	else :
-		#makes the angular velocity go to zero smoothly (the higher the speed stat, the faster the speed needs to drop)
-		angular_velocity = move_toward(angular_velocity, 0, angular_stop_damp*tank.stats.rotation_speed)
+		#makes the angular velocity go to zero smoothly (the higher the speed stat, the faster the speed needs to drop) (when speed stat is below 2, just use 2 so it looks right)
+		var damp : float = tank.stats.angular_damp_factor * max(2, abs(tank.stats.rotation_speed))
+		angular_velocity = move_toward(angular_velocity, 0, damp)
 
 ## Loadout Management
 
@@ -76,7 +76,7 @@ func lock() :
 func unlock() :
 	locked = false
 
-# tank directions
+## Rigidbody directions
 
 func forward() -> Vector2 :
 	return transform.x
@@ -89,5 +89,3 @@ func left() -> Vector2 :
 
 func right() -> Vector2 :
 	return transform.y
-	
-	

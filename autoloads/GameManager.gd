@@ -12,7 +12,7 @@ signal beginning_of_round
 signal end_of_round
 
 func _ready() :
-	PlayerManager.create_players(2) # TODO this is here for now, will be moved to a add players shell scene later
+	#PlayerManager.create_players(2) # TODO this is here for now, will be moved to a add players shell scene later
 	game_loop()
 
 func game_loop() :

@@ -8,14 +8,23 @@ anchors_preset = 0
 script = ExtResource("1_d831x")
 
 [node name="Label" type="Label" parent="."]
-offset_left = 401.0
-offset_top = 226.0
-offset_right = 692.0
-offset_bottom = 405.0
-text = "Player 1 controls        Player 2 controls
-        AWSD+Q                arrow keys + M
+layout_mode = 0
+offset_left = 336.0
+offset_top = 207.0
+offset_right = 790.0
+offset_bottom = 386.0
+text = "Player 1 controls        Player 2 controls        Player 3 controls
+       AWSD + Q                arrow keys + .                   HUJK + Y
 
 
-                         Ready up!
+      Ready up!                    Ready up!                       Ready up!
 
-Player 1 press Q         Player 2 press M"
+Player 1 press Q           Player 2 press .          Player 3 press Y"
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 536.0
+offset_right = 856.0
+offset_bottom = 559.0
+text = "This needs to be rehashed. For now just press Player 1 and Player 2 shoot"

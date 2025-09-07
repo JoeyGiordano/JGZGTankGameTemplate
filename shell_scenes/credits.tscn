@@ -7,6 +7,7 @@ layout_mode = 3
 anchors_preset = 0
 
 [node name="BackButton" type="Button" parent="."]
+layout_mode = 0
 offset_left = 388.0
 offset_top = 520.0
 offset_right = 750.0
@@ -16,6 +17,7 @@ script = ExtResource("1_lxpdn")
 switch_to = "main_menu"
 
 [node name="TEMP" type="Label" parent="."]
+layout_mode = 0
 offset_left = 534.0
 offset_top = 113.0
 offset_right = 698.0

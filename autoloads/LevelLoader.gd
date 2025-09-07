@@ -28,8 +28,7 @@ func spawn_players() :
 	var num_players = PlayerManager.player_count()
 	var spawn_points : Array = Global.CurrentLevel().get_node("SpawnPoints").get_children()
 	#check if theres enough spawn points
-	if num_players > spawn_points.size() :
-		push_error("Not enough spawn points available")
+	assert(num_players <= spawn_points.size(), "Not enough spawn points available in level " + Global.CurrentLevel().name + ". There were " + str(num_players) + " tanks and only " + str(spawn_points.size()) + " spawn points.")
 	#spawn players at points randomly
 	var p : Array = spawn_points.duplicate()
 	p.shuffle() #shuffle the array

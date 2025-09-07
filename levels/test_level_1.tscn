@@ -83,3 +83,9 @@ rotation = 3.14159
 script = ExtResource("4_ccxi4")
 grid = NodePath("../../Grid")
 grid_pos = Vector2(12, 0)
+
+[node name="Node2D3" type="Node2D" parent="SpawnPoints"]
+position = Vector2(-2, 226)
+
+[node name="Node2D4" type="Node2D" parent="SpawnPoints"]
+position = Vector2(0, -224)

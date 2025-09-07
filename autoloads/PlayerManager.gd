@@ -72,7 +72,7 @@ func _delete_player(p : PlayerProfile) :
 
 func _create_and_assign_keybinds(p : PlayerProfile) :
 	var prefix : String = "player" + str(p.player_id)
-	#create
+	#create NOTE this will be added back when adding keybinds editing and setting up the player_settings scene for real
 	#InputMap.add_action(prefix + "_left")
 	#InputMap.add_action(prefix + "_right")
 	#InputMap.add_action(prefix + "_up")
