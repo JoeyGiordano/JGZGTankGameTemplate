@@ -38,7 +38,7 @@ func on_area_entered(area : Area2D) : #contact_monitor must be set to true and m
 		tank.die()
 		queue_free()
 
-func on_body_entered(body : Node) :
+func on_body_entered(_body : Node) :
 	dir_changed = true
 
 func on_end_of_round() :
