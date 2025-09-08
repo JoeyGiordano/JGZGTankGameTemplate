@@ -12,7 +12,6 @@ signal beginning_of_round
 signal end_of_round
 
 func _ready() :
-	#PlayerManager.create_players(2) # TODO this is here for now, will be moved to a add players shell scene later
 	game_loop()
 
 func game_loop() :
@@ -81,7 +80,7 @@ func check_for_winner() -> int :
 
 func reset() :
 	TankManager.destroy_all_tanks()
-	PlayerManager.reset() # subbing above with this for now. Note that this is paired with the todo in ready on PlayerManager.create_players(2)
+	PlayerManager.reset()
 	LevelLoader.remove_level()
 
 func show_victory_screen(player_id) :

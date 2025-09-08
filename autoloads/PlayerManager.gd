@@ -69,20 +69,21 @@ func _delete_player(p : PlayerProfile) :
 		# remove the tank, etc
 		pass
 	#adjust UI
-	_delete_keybinds(p)
+	#_delete_keybinds(p) NOTE may need to add this back in when adding keybinds editing
 	players.remove_at(players.find(p))
 
 ## Keybinds Manipulation
 
 func _create_and_assign_keybinds(p : PlayerProfile) :
 	var prefix : String = "player" + str(p.player_id)
-	#create NOTE this will be added back when adding keybinds editing and setting up the player_settings scene for real
+	# Create NOTE this may need to be added back when adding keybinds editing
 	#InputMap.add_action(prefix + "_left")
 	#InputMap.add_action(prefix + "_right")
 	#InputMap.add_action(prefix + "_up")
 	#InputMap.add_action(prefix + "_down")
 	#InputMap.add_action(prefix + "_shoot")
-	#assign
+	# Assign default keys to keybinds
+	# Assign action names to profile
 	p.key_LEFT = prefix + "_left"
 	p.key_RIGHT = prefix + "_right"
 	p.key_UP = prefix + "_up"
