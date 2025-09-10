@@ -1,13 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://bodgu2jrmx8ps"]
+[gd_scene load_steps=4 format=3 uid="uid://bodgu2jrmx8ps"]
 
-[ext_resource type="Script" uid="uid://5kwgnpicdiel" path="res://game/level_manager.gd" id="1_84ig8"]
 [ext_resource type="PackedScene" uid="uid://c4p5w7pfj3smp" path="res://game/wall/wall.tscn" id="1_hri27"]
 [ext_resource type="Script" uid="uid://bciuldxspt6ul" path="res://game/grid/grid.gd" id="2_7lf0s"]
 [ext_resource type="Script" uid="uid://dm5taoqysx28v" path="res://game/grid/snap_to_grid.gd" id="4_ccxi4"]
 
 [node name="TestLevel1" type="Node"]
-script = ExtResource("1_84ig8")
-randomize_spawn_rotation = true
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
@@ -86,3 +83,9 @@ rotation = 3.14159
 script = ExtResource("4_ccxi4")
 grid = NodePath("../../Grid")
 grid_pos = Vector2(12, 0)
+
+[node name="Node2D3" type="Node2D" parent="SpawnPoints"]
+position = Vector2(-2, 226)
+
+[node name="Node2D4" type="Node2D" parent="SpawnPoints"]
+position = Vector2(0, -224)
